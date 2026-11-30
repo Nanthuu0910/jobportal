@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-ke_#_kbl(8-kcnfbh^2s^a*$dds^xlf=ag7#cej!e1)=iay*!f
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["jobportal-1n5e.onrender.com"]
 
 
 # Application definition
