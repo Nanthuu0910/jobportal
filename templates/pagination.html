@@ -1,0 +1,151 @@
+
+<style>
+    .pagination-container {
+         max-width: 300px;;
+            text-align: center;
+            margin: 30px auto;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid #dedede;
+            border-radius: 12px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 15px rgba(23, 17, 14, 0.08);
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .pagination a {
+        padding: 10px 17px;
+        background: #1a2737;;
+        color: #FBF7F0;
+        text-decoration: none;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .pagination a:hover {
+       background: #1a2737;
+            color: white;
+    }
+
+    .pagination a.disabled {
+        background:#243447;
+        color: white;
+        pointer-events: none;
+        opacity: 0.7;
+    }
+
+    .page-info {
+        color: #111111;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .pagination-divider {
+        border: 0;
+        border-top: 1px solid #E7D7B5;
+        margin: 22px 0;
+    }
+
+    .go-to-page {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .go-to-page input {
+        width: 125px;
+            padding: 8px 14px;
+            border: 1px solid #d5d5d5;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+    }
+
+    .go-to-page button {
+        padding: 5px 12px;
+            background: #d7f3e2;
+            color: #00843d;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+    }
+
+    .go-to-page button:hover {
+        background: #c3ebd2;
+        color: #FBF7F0;
+    }
+
+    @media (max-width: 480px) {
+        .pagination-container {
+            margin: 25px 8px;
+            padding: 16px 10px;
+        }
+
+        .pagination {
+            gap: 7px;
+        }
+
+        .pagination a {
+            padding: 9px 12px;
+        }
+    }
+</style>
+
+{% if page_obj.has_other_pages %}
+<div class="pagination-container">
+
+    <div class="pagination">
+
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}{% if search %}&search={{ search|urlencode }}{% endif %}">
+                Previous
+            </a>
+        {% else %}
+            <a class="disabled">Previous</a>
+        {% endif %}
+
+        <span class="page-info">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if search %}&search={{ search|urlencode }}{% endif %}">
+                Next
+            </a>
+        {% else %}
+            <a class="disabled">Next</a>
+        {% endif %}
+
+    </div>
+
+    <!-- <hr class="pagination-divider">
+
+    <form method="GET" class="go-to-page">
+
+        {% if search %}
+            <input type="hidden" name="search" value="{{ search }}">
+        {% endif %}
+
+        <input type="number"
+               name="page"
+               min="1"
+               max="{{ page_obj.paginator.num_pages }}"
+               placeholder="Page number"
+               required>
+
+        <button type="submit">Go to page</button>
+
+    </form> -->
+
+</div>
+{% endif %}

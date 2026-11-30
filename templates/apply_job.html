@@ -1,0 +1,131 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .job-container {
+        min-height: 550px;
+        max-width: 350px;
+        width: 90%;
+        margin: 50px auto;
+        padding: 25px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .job-heading {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .job-heading h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 10px;
+    }
+
+    .job-heading p {
+        font-size: 14px;
+        color: #64748b;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .job-container label {
+        display: block;
+        margin: 20px 0 9px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .job-container input[type="file"],
+    .job-container textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .job-container textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .job-container input:focus,
+    .job-container textarea:focus {
+        outline: none;
+        border-color: #6d5ce8;
+        box-shadow: 0 0 0 3px rgba(109, 92, 232, 0.12);
+    }
+
+    .job-container button {
+        width: 100%;
+        min-height: 45px;
+        margin-top: 28px;
+        border: none;
+        border-radius: 8px;
+        background: #201c37;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .job-container button:hover {
+        background: #1e1b33;
+        box-shadow: 0 5px 14px rgba(109, 92, 232, 0.22);
+    }
+
+    .job-container button:active {
+        transform: scale(0.99);
+    }
+
+    @media (max-width: 600px) {
+        .job-container {
+            width: calc(100% - 30px);
+            margin: 25px auto;
+            padding: 26px 22px;
+            box-sizing: border-box;
+        }
+
+        .job-heading h2 {
+            font-size: 24px;
+        }
+    }
+</style>
+
+<div class="job-container">
+
+    <div class="job-heading">
+        <h2>Apply for Job</h2>
+        
+    </div>
+
+    <form method="post"
+          action="{% url 'apply_job' job.id %}"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <label for="resume">Resume (PDF)</label>
+        <input type="file"  id="resume"   name="resume" accept=".pdf,application/pdf" required>
+
+        <label for="cover_letter">Cover Letter</label>
+        <textarea id="cover_letter" name="cover_letter""></textarea>
+
+        <button type="submit">Apply Now</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

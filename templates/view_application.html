@@ -1,0 +1,202 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .app-container {
+        padding: 25px;
+    }
+
+    .app-container a {
+        text-decoration: none;
+    }
+
+    .filter-box {
+        margin: 20px 0;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .app-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .app-table th,
+    .app-table td {
+        padding: 14px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    .app-table th {
+        background-color: #243449;
+        color: white;
+    }
+
+    .app-table button,
+    .filter-box button {
+        background-color: #243449;
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .select-btn:disabled,
+.reject-btn:disabled {
+    background-color: grey;
+    color: white;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+</style>
+
+<div class="app-container">
+
+    <h3>Applications Received</h3>
+
+    <!-- Job Filter -->
+    
+<form method="get" class="filter-box">
+    <label for="job_name">Filter by Job Role:</label>
+
+    <select name="job_name" id="job_name"
+            class="form-select"
+            style="width: 300px;"
+            onchange="this.form.submit()">
+
+        <option value="">All Jobs</option>
+
+        {% for j in jobs %}
+            <option value="{{ j.job_name }}"
+                {% if selected_job == j.job_name %}selected{% endif %}>
+                {{ j.job_name }}
+            </option>
+        {% endfor %}
+
+    </select>
+</form>
+
+
+    <table class="app-table">
+        <thead>
+            <tr>
+                <th>Job Name</th>
+                <th>Applicant</th>
+                <th>Phone</th>
+                <th>Resume</th>
+                <th>Status</th>
+                <th>Select</th>
+                <th>Reject</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for app in application %}
+            <tr>
+                <td>{{ app.job.job_name }}</td>
+                <td>{{ app.applicant.username }}</td>
+                <td>{{ app.applicant.jobseeker.phone }}</td>
+
+                <td>
+                    {% if app.resume %}
+                        <a href="{{ app.resume.url }}" target="_blank">
+                            View Resume
+                        </a>
+                    {% else %}
+                        No Resume
+                    {% endif %}
+                </td>
+
+                <td>{{ app.status }}</td>
+
+                <td>
+                    <form action="{% url 'update_status' app.id %}"
+                          method="post">
+                        {% csrf_token %}
+                        <button type="submit" name="status" value="selected" class="select-btn"
+                        {% if app.status == 'selected' or app.status == 'rejected' %}disabled{% endif %}>
+                            Select
+                        </button>
+                    </form>
+                </td>
+
+                <td>
+                    <form action="{% url 'update_status' app.id %}"
+                          method="post">
+                        {% csrf_token %}
+                        <button type="submit" name="status" value="rejected" class="reject-btn" {% if app.status == 'selected' or app.status == 'rejected' %} disabled{% endif %}>
+                            Reject
+                        </button>
+                    </form>
+                </td>
+                <td>
+    <a href="{% url 'view_applicant_profile' app.applicant.id %}"
+       class="btn btn-primary btn-sm">
+        View Profile
+    </a>
+</td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="7">No applications found for this job.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}
+
+
+<!-- 
+<style>
+    .app-container
+    a{
+        text-decoration: none;
+    }
+</style>
+<div class="app-container">
+    <h3>Applications Received</h3>
+    <table>
+        <tr>
+            <th>Job name</th>
+            <th>Applicant</th>
+            <th>Resume</th>
+            <th>Status</th>
+            <th>Select</th>
+            <th>Reject</th>
+        </tr>
+        {% for app in application%}
+        <tr>
+            <td>{{app.applicant.jobseeker.phone}}</td>
+            <td>{{app.job.job_name}}</td>
+            <td>{{app.applicant.username}}</td>
+
+            <td>
+                {% if app.resume %}
+                <a href="{{ app.resume.url }}" target="_blank" >View Resume</a>
+                {% endif %}
+            </td>
+            <td>{{app.status}}</td>
+            <td>
+                <form action="{% url 'update_status' app.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" name="status" value="selected">Select</button>
+                </form>
+            </td>
+            <td>
+                <form action="{% url 'update_status' app.id %}" method="post">
+                 {% csrf_token %}
+                <button type="submit" name="status" value="rejected">Reject</button>
+        </form>
+            </td>
+        </tr>
+{% endfor %}
+    </table>
+

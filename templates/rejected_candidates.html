@@ -1,0 +1,96 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .candidate-container {
+        padding: 30px;
+    }
+
+    .candidate-container h3 {
+        margin-bottom: 25px;
+        color: #243449;
+    }
+
+    .candidate-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+
+    .candidate-table th,
+    .candidate-table td {
+        padding: 14px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    .candidate-table th {
+        background: #243449;
+        color: white;
+    }
+
+    .rejected-status {
+        color: #dc3545;
+        font-weight: bold;
+    }
+</style>
+
+<div class="candidate-container">
+
+    <h3>Rejected Candidates</h3>
+
+    <div class="table-responsive">
+        <table class="candidate-table">
+            <thead>
+                <tr>
+                    <th>Job Name</th>
+                    <th>Applicant</th>
+                    <th>Phone</th>
+                    <th>Resume</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for app in application %}
+                <tr>
+                    <td>{{ app.job.job_name }}</td>
+                    <td>{{ app.applicant.username }}</td>
+                    <td>{{ app.applicant.jobseeker.phone }}</td>
+                    <td>
+                        {% if app.resume %}
+                            <a href="{{ app.resume.url }}" target="_blank">
+                                View Resume
+                            </a>
+                        {% else %}
+                            No Resume
+                        {% endif %}
+                    </td>
+                    <td class="rejected-status">
+                        {{ app.status }}
+                    </td>
+                    <td>
+    <a href="{% url 'view_applicant_profile' app.applicant.id %}"
+       class="btn btn-primary btn-sm">
+        View Profile
+    </a>
+</td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center">
+                        No rejected candidates found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

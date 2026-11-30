@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            background-color: rgb(213, 234, 247);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #243447;
+            font-size: 26px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333333;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d0d5dd;
+            border-radius: 6px;
+            font-size: 15px;
+            background: #ffffff;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #243447;
+            box-shadow: 0 0 0 3px rgba(36, 52, 71, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            background: #243447;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #40566d;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #243447;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Post a New Job</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'post_job' %}">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Job Name</label>
+            <input type="text"
+                   name="job_name"
+                   placeholder="Enter job name"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Company Name</label>
+            <input type="text"  name="company_name"  placeholder="Enter company name"  required>
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text"  name="company_address"  placeholder="Enter company address" required>
+        </div>
+
+        <div class="form-group">
+            <label>Job Description</label>
+            <textarea name="job_description" placeholder="Enter job description" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Qualification</label>
+            <input type="text"  name="qualification"  placeholder="Enter qualification" required>
+        </div>
+
+        <div class="form-group">
+            <label>Salary</label>
+            <input type="number" name="salary"  placeholder="Enter salary"  min="0" required>
+        </div>
+
+        <div class="form-group">
+            <label>End Date</label>
+            <input type="date" name="end_date">
+        </div>
+
+        <button type="submit">Post Job</button>
+    </form>
+
+    <a href="{% url 'recruiter_page' %}" class="back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

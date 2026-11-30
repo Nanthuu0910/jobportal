@@ -1,0 +1,67 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h3 class="mb-4">Reapplied Recruiters</h3>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Company Name</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in reapplied %}
+                <tr>
+                    <td>{{ r.user.username }}</td>
+                    <td>{{ r.email }}</td>
+                    <td>{{ r.company_name }}</td>
+                    <td>{{ r.phone }}</td>
+                    <td>{{ r.company_address }}</td>
+
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            {{ r.status|title }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <a href="{% url 'approve' r.id %}"
+                           class="btn btn-success btn-sm mb-1">
+                            Approve
+                        </a>
+
+                        <a href="{% url 'reject' r.id %}"
+                           class="btn btn-danger btn-sm">
+                            Reject
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center">
+                        No reapplied recruiters found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

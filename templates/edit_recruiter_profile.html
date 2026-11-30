@@ -1,0 +1,186 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .edit-profile-container {
+        min-height: 100vh;
+        padding: 40px 20px;
+        background: #f4f6fb;
+    }
+
+    .edit-profile-card {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 35px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .edit-profile-card h2 {
+        color: #333;
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .edit-profile-card .subtitle {
+        color: #666;
+        margin-bottom: 25px;
+    }
+
+    .edit-profile-card label {
+        display: block;
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .edit-profile-card .form-control {
+        padding: 12px;
+        border: 1px solid #d6d9e0;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 15px;
+    }
+
+    .edit-profile-card .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+    }
+
+    .edit-profile-card textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .update-profile-btn {
+        background: #667eea;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .update-profile-btn:hover {
+        background: #5145cd;
+        color: white;
+    }
+
+    .cancel-profile-btn {
+        display: inline-block;
+        margin-left: 10px;
+        padding: 12px 24px;
+        border-radius: 8px;
+        background: #e9ecf3;
+        color: #333;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .cancel-profile-btn:hover {
+        background: #d9deea;
+        color: #333;
+    }
+
+    @media (max-width: 600px) {
+        .edit-profile-container {
+            padding: 20px 12px;
+        }
+
+        .edit-profile-card {
+            padding: 22px;
+        }
+
+        .edit-profile-card h2 {
+            font-size: 24px;
+        }
+
+        .cancel-profile-btn {
+            margin-left: 0;
+            margin-top: 10px;
+        }
+    }
+</style>
+
+<div class="edit-profile-container">
+
+    <div class="edit-profile-card">
+
+        <h2>Edit Recruiter Profile</h2>
+
+        <p class="subtitle">
+            Update your company information below.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="company_name">Company Name</label>
+            <input
+                type="text"
+                id="company_name"
+                name="company_name"
+                value="{{ recruiter.company_name }}"
+                class="form-control"
+                required
+            >
+
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ recruiter.email }}"
+                class="form-control"
+                required
+            >
+
+            <label for="phone">Phone</label>
+            <input
+                type="text"
+                id="phone"
+                name="phone"
+                value="{{ recruiter.phone }}"
+                class="form-control"
+                required
+            >
+
+            <label for="company_address">Company Address</label>
+            <textarea
+                id="company_address"
+                name="company_address"
+                class="form-control"
+                required>{{ recruiter.company_address }}</textarea>
+
+            <label for="company_website">Company Website</label>
+            <input
+                type="url"
+                id="company_website"
+                name="company_website"
+                value="{{ recruiter.company_website }}"
+                class="form-control"
+            >
+
+            <button type="submit" class="update-profile-btn">
+                Update Profile
+            </button>
+
+            <a href="{% url 'recruiter_profile' %}"
+               class="cancel-profile-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

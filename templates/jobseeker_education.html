@@ -1,0 +1,288 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .education-container {
+        max-width: 700px;
+        width: 95%;
+        margin: 40px auto;
+    }
+
+    .education-container h2 {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+
+    .education-card {
+        background: #fff;
+        padding: 22px;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    .education-card h3 {
+        font-size: 18px;
+        color: #333;
+        margin-bottom: 18px;
+    }
+
+    .education-card label {
+        display: block;
+        margin-top: 12px;
+        margin-bottom: 5px;
+        font-weight: 500;
+        color: #333;
+    }
+
+    .education-card input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ced4da;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    .education-card input:focus {
+        outline: none;
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+    }
+
+    .education-container button {
+        padding: 9px 16px;
+        margin-top: 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .add-btn {
+        background:#243447;
+        color: white;
+    }
+
+    .add-btn:hover {
+        background: #243447;
+    }
+
+    .remove-btn {
+        background: #dc3545;
+        color: white;
+    }
+
+    .remove-btn:hover {
+        background: #bb2d3b;
+    }
+
+    .save-btn {
+        width: 100%;
+        background: #243447;
+        color: white;
+    }
+
+    .save-btn:hover {
+        background: #243447;
+    }
+
+    @media (max-width: 576px) {
+        .education-container {
+            margin: 20px auto;
+        }
+
+        .education-card {
+            padding: 16px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="education-container">
+
+        <h2 class="text-center">Education Details</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- 10th Standard -->
+            {% if not has_10th %}
+            <div class="education-card">
+
+                <h3>10th Standard</h3>
+
+                <input type="hidden"
+                       name="education"
+                       value="10th Standard">
+
+                <label>School Name</label>
+                <input type="text"
+                       name="institution"
+                       placeholder="Enter school name"
+                       required>
+
+                <label>Passing Year</label>
+                <input type="number"
+                       name="passing_year"
+                       min="1950"
+                       max="2100"
+                       placeholder="Example: 2020"
+                       required>
+
+                <label>Percentage</label>
+                <input type="number"
+                       name="percentage"
+                       min="0"
+                       max="100"
+                       step="0.01"
+                       placeholder="Enter percentage"
+                       required>
+
+            </div>
+            {% endif %}
+
+            <!-- 12th Standard -->
+            {% if not has_12th %}
+            <div class="education-card">
+
+                <h3>12th Standard</h3>
+
+                <input type="hidden"
+                       name="education"
+                       value="12th Standard">
+
+                <label>School Name</label>
+                <input type="text"
+                       name="institution"
+                       placeholder="Enter school name"
+                       required>
+
+                <label>Passing Year</label>
+                <input type="number"
+                       name="passing_year"
+                       min="1950"
+                       max="2100"
+                       placeholder="Example: 2022"
+                       required>
+
+                <label>Percentage</label>
+                <input type="number"
+                       name="percentage"
+                       min="0"
+                       max="100"
+                       step="0.01"
+                       placeholder="Enter percentage"
+                       required>
+
+            </div>
+            {% endif %}
+
+            <!-- College / Degree -->
+            {% if not has_degree %}
+            <div class="education-card">
+
+                <h3>College / Degree</h3>
+
+                <label>Degree Name</label>
+                <input type="text"
+                       name="education"
+                       placeholder="Example: B.E. CSE"
+                       required>
+
+                <label>College Name</label>
+                <input type="text"
+                       name="institution"
+                       placeholder="Enter college name"
+                       required>
+
+                <label>Passing Year</label>
+                <input type="number"
+                       name="passing_year"
+                       min="1950"
+                       max="2100"
+                       placeholder="Example: 2026"
+                       required>
+
+                <label>Percentage</label>
+                <input type="number"
+                       name="percentage"
+                       min="0"
+                       max="100"
+                       step="0.01"
+                       placeholder="Enter percentage"
+                       required>
+
+            </div>
+            {% endif %}
+
+            <!-- Additional Education -->
+            <div id="more-education"></div>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addEducation()">
+                + Add More Education
+            </button>
+
+            <button type="submit" class="save-btn">
+                Save Education
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+    function addEducation() {
+        let container = document.getElementById("more-education");
+
+        let card = document.createElement("div");
+        card.className = "education-card";
+
+        card.innerHTML = `
+            <h3>Additional Education</h3>
+
+            <label>Qualification</label>
+            <input type="text"
+                   name="education"
+                   placeholder="Example: M.E., MBA, Diploma"
+                   required>
+
+            <label>Institution Name</label>
+            <input type="text"
+                   name="institution"
+                   placeholder="Enter institution name"
+                   required>
+
+            <label>Passing Year</label>
+            <input type="number"
+                   name="passing_year"
+                   min="1950"
+                   max="2100"
+                   placeholder="Example: 2026"
+                   required>
+
+            <label>Percentage</label>
+            <input type="number"
+                   name="percentage"
+                   min="0"
+                   max="100"
+                   step="0.01"
+                   placeholder="Enter percentage"
+                   required>
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="this.parentElement.remove()">
+                Remove
+            </button>
+        `;
+
+        container.appendChild(card);
+    }
+</script>
+
+{% endblock %}

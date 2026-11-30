@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: rgb(213, 234, 247);
+        font-family: Arial, sans-serif;
+    }
+
+    .detail-container {
+        max-width: 900px;
+        width: 90%;
+        margin: 40px auto;
+        padding: 20px 0;
+    }
+
+    .detail-card {
+        background: white;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e5e7eb;
+    }
+
+    .detail-card h2 {
+        color: black;
+        font-size: 28px;
+        margin-bottom: 25px;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-card p {
+        color: #555;
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-card strong {
+        color: #222;
+    }
+
+    .apply-btn {
+        display: inline-block;
+        padding: 12px 28px;
+        background: #243447;
+        color: white;
+        text-decoration: none;
+        text-align: center;
+        border-radius: 8px;
+        margin-top: 10px;
+        transition: 0.3s ease;
+    }
+
+    .apply-btn:hover {
+        background: #243447;
+        color: white;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 25px;
+        color: #243447;
+        text-decoration: none;
+        font-size: 15px;
+    }
+
+    .back-btn:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+        .detail-container {
+            width: 95%;
+            margin: 20px auto;
+        }
+
+        .detail-card {
+            padding: 22px;
+        }
+
+        .detail-card h2 {
+            font-size: 23px;
+        }
+
+        .detail-card p {
+            font-size: 15px;
+        }
+    }
+</style>
+
+<div class="detail-container">
+
+    <div class="detail-card">
+
+        <h2>{{ job.job_name }}</h2>
+
+        <p>
+            <strong>Company:</strong>
+            {{ job.recruiter.company_name }}
+        </p>
+
+        <p>
+            <strong>Salary:</strong>
+            ₹{{ job.salary }}
+        </p>
+
+        <p>
+            <strong>Qualification:</strong>
+            {{ job.qualification }}
+        </p>
+
+        <p>
+            <strong>Job Description:</strong><br>
+            {{ job.job_description }}
+        </p>
+
+        <p>
+            <strong>Posted Date:</strong>
+            {{ job.date_posted|date:"d-m-Y" }}
+        </p>
+
+        <p>
+            <strong>Application Deadline:</strong>
+            {{ job.end_date|date:"d-m-Y"|default:"Not specified" }}
+        </p>
+
+        <!-- Job Status -->
+        <p>
+            <strong>Status:</strong>
+
+            {% if job.is_active %}
+                <span class="badge bg-success">Active</span>
+            {% else %}
+                <span class="badge bg-secondary">Disabled</span>
+            {% endif %}
+        </p>
+
+        <!-- Recruiter Buttons -->
+        {% if user.is_authenticated and user.role == 'recruiter' %}
+
+            {% if job.recruiter.user_id == user.id %}
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+
+                    <a href="{% url 'edit_job' job.id %}"
+                       class="btn btn-primary">
+                        Edit Job
+                    </a>
+
+                    <form method="POST"
+                          action="{% url 'delete_job' job.id %}"
+                          onsubmit="return confirm('Are you sure you want to delete this job?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-danger">
+                            Delete Job
+                        </button>
+
+                    </form>
+
+                    <form method="POST"
+                          action="{% url 'toggle_job' job.id %}">
+
+                        {% csrf_token %}
+
+                        {% if job.is_active %}
+                            <button type="submit" class="btn btn-warning">
+                                Disable Job
+                            </button>
+                        {% else %}
+                            <button type="submit" class="btn btn-success">
+                                Enable Job
+                            </button>
+                        {% endif %}
+
+                    </form>
+
+                </div>
+
+            {% endif %}
+
+        <!-- Jobseeker Buttons -->
+        {% elif user.is_authenticated and user.role == 'jobseeker' %}
+
+            {% if application and application.status != 'rejected' %}
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        disabled>
+                    Applied
+                </button>
+
+            {% else %}
+
+                <a href="{% url 'apply_job' job.id %}"
+                   class="btn btn-primary">
+
+                    {% if application and application.status == 'rejected' %}
+                        Reapply
+                    {% else %}
+                        Apply Now
+                    {% endif %}
+
+                </a>
+
+            {% endif %}
+
+        <!-- Guest Button -->
+        {% elif not user.is_authenticated %}
+
+            <a href="{% url 'login' %}" class="btn btn-primary">
+                Login to Apply
+            </a>
+
+        {% endif %}
+
+        <br><br>
+
+        <a href="{% url 'home' %}" class="back-btn">
+            ← Back to Jobs
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

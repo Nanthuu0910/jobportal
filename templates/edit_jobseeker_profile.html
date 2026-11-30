@@ -1,0 +1,189 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .profile-container {
+        max-width: 700px;
+        margin: 40px auto;
+    }
+
+    .profile-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background-color: #fff;
+    }
+
+    .profile-card h4 {
+        color: #333;
+        font-weight: 600;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #333;
+    }
+
+    .form-control,
+    .form-select {
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 5px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+    }
+
+    .profile-image {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid #ddd;
+        margin-bottom: 10px;
+    }
+
+    .profile-buttons .btn {
+        padding: 8px 18px;
+        border-radius: 5px;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="profile-container">
+
+        <div class="profile-card shadow-sm">
+            <div class="card-body p-4">
+
+                <h4 class="mb-3">Edit Jobseeker Profile</h4>
+                <hr>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- Phone Number -->
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text"
+                               name="phone"
+                               class="form-control"
+                               value="{{ profile.phone|default:'' }}"
+                               placeholder="Enter phone number">
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="mb-3">
+                        <label class="form-label">Skills</label>
+                        <textarea name="skills"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="Enter your skills">{{ profile.skills|default:'' }}</textarea>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="mb-3">
+                        <label class="form-label">Experience</label>
+                        <select name="experience" class="form-select">
+
+                            <option value="Fresher"
+                                {% if profile.experience == 'Fresher' %}selected{% endif %}>
+                                Fresher
+                            </option>
+
+                            <option value="1 Year"
+                                {% if profile.experience == '1 Year' %}selected{% endif %}>
+                                1 Year
+                            </option>
+
+                            <option value="2 Years"
+                                {% if profile.experience == '2 Years' %}selected{% endif %}>
+                                2 Years
+                            </option>
+
+                            <option value="3 Years"
+                                {% if profile.experience == '3 Years' %}selected{% endif %}>
+                                3 Years
+                            </option>
+
+                            <option value="4 Years"
+                                {% if profile.experience == '4 Years' %}selected{% endif %}>
+                                4 Years
+                            </option>
+
+                            <option value="5+ Years"
+                                {% if profile.experience == '5+ Years' %}selected{% endif %}>
+                                5+ Years
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <hr>
+
+                    <!-- Profile Picture -->
+                    <div class="mb-3">
+                        <label class="form-label">Profile Picture</label>
+
+                        {% if profile.profile_pic %}
+                            <div>
+                                <img src="{{ profile.profile_pic.url }}"
+                                     alt="Profile Picture"
+                                     class="profile-image">
+                            </div>
+                        {% endif %}
+
+                        <input type="file"
+                               name="profile_pic"
+                               class="form-control"
+                               accept="image/*">
+                    </div>
+
+                    <!-- Resume -->
+                    <div class="mb-4">
+                        <label class="form-label">Resume</label>
+
+                        {% if profile.resume %}
+                            <p class="mb-2">
+                                Current Resume:
+                                <a href="{{ profile.resume.url }}"
+                                   target="_blank">
+                                    View Resume
+                                </a>
+                            </p>
+                        {% endif %}
+
+                        <input type="file"
+                               name="resume"
+                               class="form-control"
+                               accept=".pdf,.doc,.docx">
+                    </div>
+
+                    <hr>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-between profile-buttons">
+
+                        <a href="{% url 'jobseeker_profile' %}"
+                           class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="btn btn-primary">
+                            Update Profile
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

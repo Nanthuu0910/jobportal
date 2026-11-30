@@ -1,0 +1,329 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body{
+        background: rgb(213, 234, 247);
+    }
+    .profile-container {
+        max-width: 850px;
+        width: 95%;
+        margin: 40px auto;
+        padding: 30px;
+        background: rgb(213, 234, 247);
+        border-radius: 12px;
+        box-sizing: border-box;
+    }
+
+    .profile-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #222;
+    }
+
+    .profile-card {
+        background: white;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .profile-card h3 {
+        margin-bottom: 18px;
+        color: #243447;
+    }
+
+    .profile-pic {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 50%;
+        display: block;
+        margin: 0 auto 20px;
+        border: 3px solid #e5e7eb;
+    }
+
+    .detail {
+        margin: 12px 0;
+        overflow-wrap: anywhere;
+        color: #444;
+        line-height: 1.6;
+    }
+
+    .education-item {
+        padding: 18px 0;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .education-item:last-child {
+        border-bottom: none;
+    }
+
+    .education-item h4 {
+        margin: 0 0 12px;
+        color: #222;
+    }
+
+    .profile-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .profile-actions form {
+        margin: 0;
+    }
+
+    .profile-link {
+        display: inline-block;
+        padding: 10px 18px;
+        margin-top: 15px;
+        background: #243447;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        border: none;
+        font-size: 14px;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+    .profile-actions .profile-link {
+        margin-top: 0;
+    }
+
+    .profile-link:hover {
+        background: #243447;
+        color: white;
+    }
+
+    .delete-button {
+        display: inline-block;
+        padding: 10px 18px;
+        background: #4b0303;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .delete-button:hover {
+        background: #4b0303;
+    }
+
+    .empty-message {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    .resume-link {
+        color:#243447;
+        text-decoration: none;
+    }
+
+    .resume-link:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+        .profile-container {
+            padding: 18px;
+            margin: 20px auto;
+        }
+
+        .profile-card {
+            padding: 18px;
+        }
+
+        .profile-actions {
+            align-items: stretch;
+        }
+
+        .profile-actions .profile-link,
+        .profile-actions form,
+        .delete-button {
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+    }
+</style>
+
+<div class="profile-container">
+
+    <h2>My Profile</h2>
+
+    <!-- Django Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div style="padding: 12px; margin-bottom: 15px;
+                        background: #e0f2fe; color: #075985;
+                        border-radius: 6px;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Personal Profile -->
+    <div class="profile-card">
+
+        <h3>Personal Details</h3>
+
+        {% if profile %}
+
+            {% if profile.profile_pic %}
+                <img src="{{ profile.profile_pic.url }}"
+                     class="profile-pic"
+                     alt="Profile Picture">
+            {% endif %}
+
+            <p class="detail">
+                <strong>Username:</strong>
+                {{ request.user.username }}
+            </p>
+
+            <p class="detail">
+                <strong>Email:</strong>
+                {{ request.user.email }}
+            </p>
+
+            <p class="detail">
+                <strong>Phone:</strong>
+                {{ profile.phone }}
+            </p>
+
+            <p class="detail">
+                <strong>Skills:</strong>
+                {{ profile.skills|default:"Not provided" }}
+            </p>
+
+            <p class="detail">
+                <strong>Experience:</strong>
+                {{ profile.experience|default:"Fresher" }}
+            </p>
+
+            {% if profile.resume %}
+                <p class="detail">
+                    <strong>Resume:</strong>
+                    <a href="{{ profile.resume.url }}"
+                       class="resume-link"
+                       target="_blank"
+                       rel="noopener">
+                        View Resume
+                    </a>
+                </p>
+            {% else %}
+                <p class="detail">
+                    <strong>Resume:</strong> Not uploaded
+                </p>
+            {% endif %}
+
+            <div class="profile-actions">
+
+                <a href="{% url 'edit_jobseeker_profile' %}"
+                   class="profile-link">
+                    Edit Profile
+                </a>
+
+                <form method="POST"
+                      action="{% url 'delete_jobseeker_profile' %}"
+                      onsubmit="return confirm('Are you sure you want to delete your profile?');">
+                    {% csrf_token %}
+
+                    <button type="submit" class="delete-button">
+                        Delete Profile
+                    </button>
+                </form>
+
+            </div>
+
+        {% else %}
+
+            <p class="empty-message">
+                You have not created your jobseeker profile yet.
+            </p>
+
+            <a href="{% url 'create_jobseeker_profile' %}"
+               class="profile-link">
+                + Create Profile
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Education Details -->
+    <div class="profile-card">
+
+        <h3>Education Details</h3>
+
+        {% for item in education %}
+
+            <div class="education-item">
+
+                <h4>{{ item.education }}</h4>
+
+                <p class="detail">
+                    <strong>Institution:</strong>
+                    {{ item.institution }}
+                </p>
+
+                <p class="detail">
+                    <strong>Passing Year:</strong>
+                    {{ item.passing_year|default:"Not provided" }}
+                </p>
+
+                <p class="detail">
+                    <strong>Percentage:</strong>
+
+                    {% if item.percentage != None %}
+                        {{ item.percentage }}%
+                    {% else %}
+                        Not provided
+                    {% endif %}
+                </p>
+
+                <div class="profile-actions">
+
+                    <a href="{% url 'edit_education' item.id %}"
+                       class="profile-link">
+                        Edit Education
+                    </a>
+
+                    <form method="POST"
+                          action="{% url 'delete_education' item.id %}"
+                          onsubmit="return confirm('Are you sure you want to delete this education record?');">
+                        {% csrf_token %}
+
+                        <button type="submit" class="delete-button">
+                            Delete Education
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty-message">
+                No education details added yet.
+            </p>
+
+        {% endfor %}
+
+        <a href="{% url 'add_education' %}" class="profile-link">
+            + Add Education
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

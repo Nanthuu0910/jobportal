@@ -1,0 +1,152 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .profile-container {
+        max-width: 750px;
+        margin: 40px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .profile-container h3 {
+        text-align: center;
+        color: #243449;
+        margin-bottom: 25px;
+    }
+
+    .profile-pic {
+        display: block;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 20px;
+    }
+
+    .profile-row {
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-row strong {
+        display: inline-block;
+        width: 170px;
+    }
+
+    .section-title {
+        margin-top: 25px;
+        color: #243449;
+    }
+
+    @media(max-width: 576px) {
+        .profile-row strong {
+            display: block;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="profile-container">
+
+        <h3>Jobseeker Profile</h3>
+
+        {% if profile and profile.profile_pic %}
+            <img src="{{ profile.profile_pic.url }}"
+                 class="profile-pic"
+                 alt="Profile picture">
+        {% endif %}
+
+        <div class="profile-row">
+            <strong>Name:</strong>
+            {{ applicant.username }}
+        </div>
+
+        <div class="profile-row">
+            <strong>Email:</strong>
+            {{ applicant.email }}
+        </div>
+
+        <div class="profile-row">
+            <strong>Phone:</strong>
+            {% if profile %}
+                {{ profile.phone|default:"Not provided" }}
+            {% else %}
+                Not provided
+            {% endif %}
+        </div>
+
+        <div class="profile-row">
+            <strong>Skills:</strong>
+            {% if profile %}
+                {{ profile.skills|default:"Not provided" }}
+            {% else %}
+                Not provided
+            {% endif %}
+        </div>
+
+        <div class="profile-row">
+            <strong>Experience:</strong>
+            {% if profile %}
+                {{ profile.experience|default:"Not provided" }}
+            {% else %}
+                Not provided
+            {% endif %}
+        </div>
+
+        <div class="profile-row">
+            <strong>Applied Job:</strong>
+            {{ application.job.job_name }}
+        </div>
+
+        <div class="profile-row">
+            <strong>Application Status:</strong>
+            {{ application.status }}
+        </div>
+
+        {% if profile and profile.resume %}
+        <div class="profile-row">
+            <strong>Resume:</strong>
+            <a href="{{ profile.resume.url }}" target="_blank">
+                View Resume
+            </a>
+        </div>
+        {% endif %}
+
+        <h5 class="section-title">Education Details</h5>
+
+
+{% for e in education %}
+    <div class="card mb-3 p-3">
+        <h6>{{ e.education }}</h6>
+
+        <p><strong>Institution:</strong> {{ e.institution }}</p>
+
+        {% if e.percentage %}
+            <p><strong>Percentage:</strong> {{ e.percentage }}%</p>
+        {% endif %}
+
+        {% if e.passing_year %}
+            <p><strong>Year of Passing:</strong> {{ e.passing_year }}</p>
+        {% endif %}
+    </div>
+{% empty %}
+    <p>No education details available.</p>
+{% endfor %}
+
+        <a href="{% url 'view_application' %}"
+           class="btn btn-dark mt-4">
+            Back to Applications
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

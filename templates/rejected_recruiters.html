@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.admin-container {
+    width: 95%;
+    margin: 40px auto;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #641820;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #ddd;
+}
+
+.view-btn {
+    background: #2563eb;
+    color: white;
+    padding: 8px 14px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+</style>
+
+<div class="admin-container">
+
+    <h2>Rejected Recruiters</h2>
+
+    <div class="table-container">
+
+        <table>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Company</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Website</th>
+                <th>Action</th>
+            </tr>
+
+            {% for a in rejected %}
+
+            <tr>
+                <td>{{ a.user.username }}</td>
+                <td>{{ a.email }}</td>
+                <td>{{ a.company_name }}</td>
+                <td>{{ a.phone }}</td>
+                <td>{{ a.company_address }}</td>
+                <td>{{ a.company_website }}</td>
+
+                <td>
+                    <a href="{% url 'view_recruiter' a.id %}"
+                       class="view-btn">
+                        View
+                    </a>
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="7" style="text-align:center;">
+                    No rejected recruiters found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

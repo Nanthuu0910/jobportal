@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .approval-card {
+        background: white;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px #ddd;
+    }
+
+    .approve-btn {
+        background: #218838;
+    }
+
+    .reject-btn {
+        background: #5c1e17;
+    }
+</style>
+
+<h2>Recruiter Approval</h2>
+
+<div class="job-container">
+    {% for r in recruiter %}
+        <div class="approval-card">
+            <h3>{{ r.username }}</h3>
+            <p>Email: {{ r.email }}</p>
+            <p>Status: {{ r.status }}</p>
+
+            <form method="POST" action="{% url 'approve' r.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="username" value="{{ r.username }}">
+                <input type="hidden" name="status" value="approved">
+
+                <button class="approve-btn" type="submit">
+                    Approve
+                </button>
+            </form>
+
+            <form method="POST" action="{% url 'reject' r.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="username" value="{{ r.username }}">
+
+                <button class="reject-btn" type="submit"> Reject</button>
+            </form>
+        </div>
+    {% empty %}
+        <p>No pending recruiters.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .profile-container {
+        min-height: 100vh;
+        padding: 40px 20px;
+        background: #f4f6fb;
+    }
+
+    .profile-card {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 35px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .profile-card h2 {
+        color: #333;
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .profile-card hr {
+        border-color: #ddd;
+        margin-bottom: 25px;
+    }
+
+    .profile-details p {
+        color: #555;
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-details strong {
+        display: inline-block;
+        min-width: 120px;
+        color: #333;
+    }
+
+    .edit-profile-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 12px 24px;
+        background: #667eea;
+        color: white;
+        text-decoration: none;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .edit-profile-btn:hover {
+        background: #5145cd;
+        color: white;
+    }
+
+    @media (max-width: 600px) {
+        .profile-container {
+            padding: 20px 12px;
+        }
+
+        .profile-card {
+            padding: 22px;
+        }
+
+        .profile-card h2 {
+            font-size: 24px;
+        }
+
+        .profile-details strong {
+            min-width: 100px;
+        }
+    }
+</style>
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+        <h2>Recruiter Profile</h2>
+
+        <hr>
+
+        <div class="profile-details">
+
+            <p>
+                <strong>Company:</strong>
+                {{ recruiter.company_name|default:"Not provided" }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ recruiter.email|default:"Not provided" }}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                {{ recruiter.phone|default:"Not provided" }}
+            </p>
+
+            <p>
+                <strong>Address:</strong>
+                {{ recruiter.company_address|default:"Not provided" }}
+            </p>
+
+            <p>
+                <strong>Website:</strong>
+                {{ recruiter.company_website|default:"Not provided" }}
+            </p>
+
+        </div>
+
+        <a href="{% url 'edit_recruiter_profile' %}"
+           class="edit-profile-btn">
+            Edit Profile
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

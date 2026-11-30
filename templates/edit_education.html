@@ -1,0 +1,134 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .education-container {
+        max-width: 700px;
+        margin: 40px auto;
+    }
+
+    .education-card {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    .education-title {
+        color: #333;
+        font-weight: 600;
+    }
+
+    .form-label {
+        color: #333;
+        font-weight: 500;
+    }
+
+    .form-control {
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 5px;
+    }
+
+    .form-control:focus {
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+    }
+
+    .education-buttons .btn {
+        padding: 8px 18px;
+        border-radius: 5px;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="education-container">
+
+        <div class="education-card shadow-sm">
+            <div class="card-body p-4">
+
+                <h4 class="education-title mb-3">
+                    Edit Education Details
+                </h4>
+
+                <hr>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <!-- Education -->
+                    <div class="mb-3">
+                        <label class="form-label">Education</label>
+
+                        <input type="text"
+                               name="education"
+                               class="form-control"
+                               value="{{ item.education|default:'' }}"
+                               placeholder="Example: B.E Computer Science"
+                               required>
+                    </div>
+
+                    <!-- Institution -->
+                    <div class="mb-3">
+                        <label class="form-label">Institution Name</label>
+
+                        <input type="text"
+                               name="institution"
+                               class="form-control"
+                               value="{{ item.institution|default:'' }}"
+                               placeholder="Enter institution name"
+                               required>
+                    </div>
+
+                    <!-- Passing Year -->
+                    <div class="mb-3">
+                        <label class="form-label">Passing Year</label>
+
+                        <input type="number"
+                               name="passing_year"
+                               class="form-control"
+                               value="{{ item.passing_year|default:'' }}"
+                               placeholder="Example: 2024"
+                               min="1950"
+                               max="2100">
+                    </div>
+
+                    <!-- Percentage -->
+                    <div class="mb-4">
+                        <label class="form-label">Percentage / CGPA</label>
+
+                        <input type="number"
+                               name="percentage"
+                               class="form-control"
+                               value="{{ item.percentage|default:'' }}"
+                               placeholder="Enter percentage or CGPA"
+                               step="0.01"
+                               min="0">
+                    </div>
+
+                    <hr>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-between education-buttons">
+
+                        <a href="{% url 'jobseeker_profile' %}"
+                           class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="btn btn-primary">
+                            Update Education
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,189 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .reapply-page {
+        min-height: 85vh;
+        padding: 45px 15px;
+        background: #f5f7fb;
+    }
+
+    .reapply-card {
+        max-width: 650px;
+        margin: auto;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .reapply-title {
+        text-align: center;
+        color: #243449;
+        font-size: 27px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .reapply-subtitle {
+        text-align: center;
+        color: #777;
+        margin-bottom: 28px;
+    }
+
+    .reapply-card .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 7px;
+    }
+
+    .reapply-card .form-control {
+        padding: 11px 13px;
+        border: 1px solid #d8dee8;
+        border-radius: 7px;
+        font-size: 15px;
+    }
+
+    .reapply-card .form-control:focus {
+        border-color: #243449;
+        box-shadow: 0 0 0 3px rgba(36, 52, 73, 0.12);
+    }
+
+    .reapply-card .mb-3 {
+        margin-bottom: 20px !important;
+    }
+
+    .rejection-box {
+        background: #fff1f0;
+        border-left: 4px solid #dc3545;
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 25px;
+        color: #842029;
+    }
+
+    .rejection-box h6 {
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .reapply-btn {
+        width: 100%;
+        padding: 12px;
+        background: #243449;
+        border: none;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 7px;
+        margin-top: 8px;
+        transition: 0.3s;
+    }
+
+    .reapply-btn:hover {
+        background: #172536;
+    }
+
+    @media (max-width: 576px) {
+        .reapply-page {
+            padding: 25px 12px;
+        }
+
+        .reapply-card {
+            padding: 22px;
+        }
+
+        .reapply-title {
+            font-size: 22px;
+        }
+    }
+</style>
+
+<div class="reapply-page">
+    <div class="reapply-card">
+
+        <h3 class="reapply-title">
+            Reapply for Recruiter Registration
+        </h3>
+
+        <p class="reapply-subtitle">
+            Update your details and submit them for review.
+        </p>
+
+        {% if recruiter.rejection_reason %}
+        <div class="rejection-box">
+            <h6>Registration Rejected</h6>
+            <p class="mb-0">
+                <strong>Reason:</strong>
+                {{ recruiter.rejection_reason }}
+            </p>
+        </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text"
+                       name="username"
+                       class="form-control"
+                       value="{{ recruiter.user.username }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email"
+                       name="email"
+                       class="form-control"
+                       value="{{ recruiter.email }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Company / Shop Name</label>
+                <input type="text"
+                       name="company_name"
+                       class="form-control"
+                       value="{{ recruiter.company_name }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input type="text"
+                       name="phone"
+                       class="form-control"
+                       value="{{ recruiter.phone }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Address</label>
+                <textarea name="company_address"
+                          class="form-control"
+                          rows="3"
+                          required>{{ recruiter.company_address }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Company Website (Optional)</label>
+                <input type="url"
+                       name="company_website"
+                       class="form-control"
+                       value="{{ recruiter.company_website }}">
+            </div>
+
+            <button type="submit" class="reapply-btn">
+                Resubmit for Approval
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

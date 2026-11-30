@@ -1,0 +1,157 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body{
+        background: rgb(213, 234, 247);
+    }
+.admin-container {
+    width: 65%;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.admin-container h2 {
+    text-align: center;
+    color: black;
+    margin-bottom: 8px;
+}
+
+.admin-container h4 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.admin-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.admin-card {
+    background: white;
+    padding: 25px 20px;
+    text-align: center;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-decoration: none;
+    color: black;
+    border: 1px solid #ddd;
+    transition: 0.3s ease;
+}
+
+.admin-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border-color: black;
+}
+
+.admin-card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: black;
+}
+
+.admin-card p {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.count {
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f2f2f2;
+    color: black;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.card-button {
+    
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid black;
+    border-radius: 25px;
+ color:white;
+    font-size: 13px;
+    font-weight: bold;
+    background: black;
+}
+
+.admin-card:hover .card-button {
+    
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .admin-container {
+        width: 90%;
+    }
+
+    .admin-menu {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+</style>
+
+<div class="admin-container">
+
+    <h2>Admin Dashboard</h2>
+    <h4>Welcome {{ request.user }}</h4>
+
+    <div class="admin-menu">
+
+        <a href="{% url 'pending_recruiters' %}"
+           class="admin-card">
+
+            <h3>Pending Recruiters</h3>
+            <div class="count">{{ pending_count }}</div>
+            <p>New recruiter applications</p>
+            <span class="card-button">Review Pending →</span>
+
+        </a>
+
+        <a href="{% url 'approved_recruiters' %}"
+           class="admin-card">
+
+            <h3>Approved Recruiters</h3>
+            <div class="count">{{ approved_count }}</div>
+            <p>Approved recruiter accounts</p>
+            <span class="card-button">View Approved →</span>
+
+        </a>
+
+        <a href="{% url 'rejected_recruiters' %}"
+           class="admin-card">
+
+            <h3>Rejected Recruiters</h3>
+            <div class="count">{{ rejected_count }}</div>
+            <p>Rejected applications</p>
+            <span class="card-button">View Rejected →</span>
+
+        </a>
+
+        <a href="{% url 'reapplied_recruiters' %}"
+           class="admin-card">
+
+            <h3>Reapplied Recruiters</h3>
+            <div class="count">{{ reapplied_count }}</div>
+            <p>Resubmitted applications</p>
+            <span class="card-button">View Reapplied →</span>
+
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

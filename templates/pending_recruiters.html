@@ -1,0 +1,225 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.admin-container {
+    width: 95%;
+    margin: 40px auto;
+}
+
+.admin-container h2 {
+    color: #243447;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 1350px;
+}
+
+th {
+    background: #243447;
+    color: white;
+    padding: 14px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #ddd;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.view-btn,
+.approve-btn,
+.reject-btn {
+    display: inline-block;
+    padding: 8px 12px;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.view-btn {
+    background: #2563eb;
+}
+
+.approve-btn {
+    background: #198754;
+}
+
+.reject-btn {
+    background: #dc3545;
+}
+
+.view-btn:hover {
+    background: #1d4ed8;
+    color: white;
+}
+
+.approve-btn:hover {
+    background: #157347;
+}
+
+.reject-btn:hover {
+    background: #bb2d3b;
+}
+
+.feedback-column {
+    min-width: 220px;
+}
+
+.feedback-box {
+    width: 200px;
+    min-height: 80px;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.feedback-box:focus {
+    outline: none;
+    border-color: #243447;
+    box-shadow: 0 0 0 2px rgba(36, 52, 71, 0.12);
+}
+
+@media (max-width: 768px) {
+    .admin-container {
+        width: 96%;
+        margin: 20px auto;
+    }
+
+    .admin-container h2 {
+        font-size: 22px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+}
+</style>
+
+<div class="admin-container">
+
+    <h2>Pending Recruiters</h2>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Company</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Website</th>
+                    <th>View</th>
+                    <th>Approve</th>
+                    <th>Reject</th>
+                    <th>Feedback</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for a in application %}
+                <tr>
+                    <td>{{ a.user.username }}</td>
+                    <td>{{ a.email }}</td>
+                    <td>{{ a.company_name }}</td>
+                    <td>{{ a.phone }}</td>
+                    <td>{{ a.company_address }}</td>
+                    <td>{{ a.company_website }}</td>
+
+                    <!-- View column -->
+                    <td>
+                        <a href="{% url 'view_recruiter' a.id %}"
+                           class="view-btn">
+                            View
+                        </a>
+                    </td>
+
+                    <!-- Approve column -->
+                    <td>
+                        <form method="POST"
+                              action="{% url 'approve' a.id %}">
+                            {% csrf_token %}
+
+                            <button type="submit" class="approve-btn">
+                                Approve
+                            </button>
+                        </form>
+                    </td>
+
+                    <!-- Reject column -->
+                    <td>
+                        <form method="POST"
+                              action="{% url 'reject' a.id %}"
+                              onsubmit="this.querySelector('[name=rejection_reason]').value = this.closest('tr').querySelector('.feedback-box').value;">
+
+                            {% csrf_token %}
+
+                            <input type="hidden"
+                                   name="rejection_reason"
+                                   value="">
+
+                            <button type="submit" class="reject-btn">
+                                Reject
+                            </button>
+                        </form>
+                    </td>
+
+                    <!-- Feedback column: textbox only -->
+                    <td class="feedback-column">
+                        <textarea
+                            class="feedback-box"
+                            placeholder="Enter rejection feedback..."
+                            required
+                        ></textarea>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="10" style="text-align:center;">
+                        No pending recruiters found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

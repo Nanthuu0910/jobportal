@@ -1,0 +1,120 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .recruiter-container {
+        width: 95%;
+        margin: 35px auto;
+    }
+
+    .recruiter-container h3 {
+        color: #243449;
+        margin-bottom: 25px;
+        font-weight: 600;
+    }
+
+    .table-container {
+        overflow-x: auto;
+        background: white;
+        border-radius: 8px;
+    }
+
+    .recruiter-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .recruiter-table th,
+    .recruiter-table td {
+        padding: 13px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    .recruiter-table th {
+        background: #243449;
+        color: white;
+    }
+
+    .status-active {
+        color: green;
+        font-weight: bold;
+    }
+
+    .status-disabled {
+        color: #dc3545;
+        font-weight: bold;
+    }
+</style>
+
+<div class="recruiter-container">
+
+    <h3>All Recruiters</h3>
+
+    <div class="table-container">
+        <table class="recruiter-table">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Company</th>
+                    <th>Approval Status</th>
+                    <th>Account Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for recruiter in recruiters %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ recruiter.user.username }}</td>
+                    <td>{{ recruiter.user.email }}</td>
+                    <td>{{ recruiter.company_name }}</td>
+                    <td>{{ recruiter.status|title }}</td>
+
+                    <td>
+                        {% if recruiter.is_active %}
+                            <span class="status-active">Enabled</span>
+                        {% else %}
+                            <span class="status-disabled">Disabled</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <form method="POST"
+                              action="{% url 'toggle_recruiter' recruiter.id %}">
+                            {% csrf_token %}
+
+                            {% if recruiter.is_active %}
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Disable
+                                </button>
+                            {% else %}
+                                <button type="submit"
+                                        class="btn btn-success btn-sm">
+                                    Enable
+                                </button>
+                            {% endif %}
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center">
+                        No recruiters found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

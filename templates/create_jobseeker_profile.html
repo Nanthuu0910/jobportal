@@ -1,0 +1,183 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'style.css' %}">
+
+<div class="profile-form-container">
+
+    <h2>Create Job Seeker Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="full_name">Full Name</label>
+            <input type="text" id="full_name" name="full_name"
+                   placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="Enter your phone number" required>
+        </div>
+
+        <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location"
+                   placeholder="Enter your location" required>
+        </div>
+
+        <div class="form-group">
+            <label for="summary">Professional Summary</label>
+            <textarea id="summary" name="summary"
+                      placeholder="Tell recruiters about yourself"
+                      required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="skills">Technical Skills</label>
+            <textarea id="skills" name="skills"
+                      placeholder="Example: Python, Django, HTML, CSS, MySQL"
+                      required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="experience">Experience Level</label>
+            <select id="experience" name="experience"
+                    required>
+                <option value="">Select Experience Level</option>
+                <option value="Fresher">Fresher</option>
+                <option value="Experienced">Experienced</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="resume">Upload Resume (PDF)</label>
+            <input type="file" id="resume" name="resume"
+                   accept=".pdf" required>
+        </div>
+
+        <button type="submit" class="save-button">
+            Save Profile
+        </button>
+
+    </form>
+
+</div>
+<style>
+    body{
+        background: rgb(213, 234, 247);
+    }
+    .profile-form-container {
+    max-width: 650px;
+    width: 95%;
+    margin: 40px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5e7eb;
+}
+
+.profile-form-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #222;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.form-group input,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #f9fafb;
+    color: #222;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.form-group input[type="file"] {
+    padding: 10px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.save-button {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease,
+                transform 0.2s ease;
+}
+
+.save-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.save-button:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .profile-form-container {
+        width: 90%;
+        padding: 22px;
+        margin: 25px auto;
+        box-sizing: border-box;
+    }
+
+    .profile-form-container h2 {
+        font-size: 23px;
+    }
+}
+
+</style>
+{% endblock %}
+

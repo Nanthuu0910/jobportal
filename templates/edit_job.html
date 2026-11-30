@@ -1,0 +1,156 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .edit-job-container {
+        max-width: 750px;
+        margin: 40px auto;
+        padding: 30px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .edit-job-container h2 {
+        color: #243447;
+        text-align: center;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .edit-job-container .subtitle {
+        text-align: center;
+        color: #6c757d;
+        margin-bottom: 25px;
+    }
+
+    .edit-job-container label {
+        font-weight: 600;
+        color: #243447;
+        margin-bottom: 7px;
+    }
+
+    .edit-job-container .form-control {
+        padding: 11px;
+        border: 1px solid #ced4da;
+        border-radius: 7px;
+    }
+
+    .edit-job-container .form-control:focus {
+        border-color: #243447;
+        box-shadow: 0 0 0 0.2rem rgba(36, 52, 71, 0.15);
+    }
+
+    .edit-job-container textarea {
+        resize: vertical;
+    }
+
+    .edit-job-container .btn-update {
+        background-color: #243447;
+        color: white;
+        border: none;
+        padding: 11px 25px;
+        border-radius: 7px;
+    }
+
+    .edit-job-container .btn-update:hover {
+        background-color: #172536;
+        color: white;
+    }
+
+    .edit-job-container .btn-cancel {
+        background-color: #e9ecef;
+        color: #243447;
+        padding: 11px 25px;
+        border-radius: 7px;
+        text-decoration: none;
+    }
+
+    .edit-job-container .btn-cancel:hover {
+        background-color: #d6dce1;
+    }
+
+    @media (max-width: 576px) {
+        .edit-job-container {
+            margin: 20px 12px;
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="edit-job-container">
+
+        <h2>Edit Job</h2>
+        <p class="subtitle">Update your job posting details</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="job_name">Job Title</label>
+                <input type="text"
+                       name="job_name"
+                       id="job_name"
+                       class="form-control"
+                       value="{{ job.job_name }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="job_description">Job Description</label>
+                <textarea name="job_description"
+                          id="job_description"
+                          class="form-control"
+                          rows="5"
+                          required>{{ job.job_description }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="qualification">Qualification</label>
+                <input type="text"
+                       name="qualification"
+                       id="qualification"
+                       class="form-control"
+                       value="{{ job.qualification }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="salary">Salary</label>
+                <input type="text"
+                       name="salary"
+                       id="salary"
+                       class="form-control"
+                       value="{{ job.salary }}"
+                       required>
+            </div>
+
+            <div class="mb-4">
+                <label for="end_date">Application End Date</label>
+                <input type="date"
+                       name="end_date"
+                       id="end_date"
+                       class="form-control"
+                       value="{{ job.end_date|date:'Y-m-d' }}"
+                       required>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="submit" class="btn btn-update">
+                    Update Job
+                </button>
+
+                <a href="{% url 'recruiter_page' %}"
+                   class="btn btn-cancel">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

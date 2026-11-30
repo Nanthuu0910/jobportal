@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .form-box h2 {
+        text-align: center;
+    }
+
+    .form-box button {
+        width: 100%;
+    }
+
+    .form-box p {
+        text-align: center;
+    }
+
+    .form-box a {
+        color: #243447;
+    }
+</style>
+
+<div class="form-box">
+    <h2>Job Seeker Registration</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="username"
+               placeholder="Username" required>
+
+        <input type="email" name="email"
+               placeholder="Email" required>
+
+        <input type="password" name="password"
+               placeholder="Password" required>
+
+        <input type="password" name="cpassword"
+               placeholder="Confirm Password" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already registered?
+        <a href="{% url 'login' %}">Login</a>
+    </p>
+</div>
+
+{% endblock %}s

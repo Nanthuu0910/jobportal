@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .admin-container {
+        width: 95%;
+        margin: 40px auto;
+    }
+
+    .admin-container h2 {
+        color: #243447;
+        margin-bottom: 25px;
+        font-weight: 600;
+    }
+
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+
+    th {
+        background: #243447;
+        color: white;
+        padding: 14px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    td {
+        padding: 14px;
+        border-bottom: 1px solid #ddd;
+        color: #333;
+    }
+
+    tr:hover {
+        background: #f5f8fa;
+    }
+
+    .status-active {
+        color: #198754;
+        font-weight: 600;
+    }
+
+    .status-disabled {
+        color: #091755;
+        font-weight: 600;
+    }
+
+    .action-btn {
+        padding: 8px 14px;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .disable-btn {
+        background: #041e4f;
+    }
+
+    .enable-btn {
+        background: #198754;
+    }
+
+    .action-btn:hover {
+        opacity: 0.85;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 25px;
+        color: #666;
+    }
+</style>
+
+<div class="admin-container">
+
+    <h2>All Jobs</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Posted Date</th>
+                    <th>Job Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for j in jobs %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ j.job_name }}</td>
+
+                    <td>{{ j.recruiter.company_name }}</td>
+
+                    <td>{{ j.date_posted|date:"d-m-Y" }}</td>
+
+                    <td>
+                        {% if j.is_active %}
+                            <span class="status-active">Active</span>
+                        {% else %}
+                            <span class="status-disabled">Disabled</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <form method="POST"
+                              action="{% url 'admin_toggle_job' j.id %}">
+                            {% csrf_token %}
+
+                            {% if j.is_active %}
+                                <button type="submit"
+                                        class="action-btn disable-btn">
+                                    Disable
+                                </button>
+                            {% else %}
+                                <button type="submit"
+                                        class="action-btn enable-btn">
+                                    Enable
+                                </button>
+                            {% endif %}
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        No jobs available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
