@@ -26,9 +26,9 @@ SECRET_KEY = 'django-insecure-ke_#_kbl(8-kcnfbh^2s^a*$dds^xlf=ag7#cej!e1)=iay*!f
 DEBUG = True
 
 
-CSRF_TRUSTED_ORIGINS =["jobportal-1n5e.onrender.com"]
+CSRF_TRUSTED_ORIGINS =["https://jobportal-1n5e.onrender.com"]
 ALLOWED_HOSTS = ["jobportal-1n5e.onrender.com"]
-CORS_ORIGIN_WHITELIST = ["jobportal-1n5e.onrender.com"]
+CORS_ORIGIN_WHITELIST = ["https://jobportal-1n5e.onrender.com"]
 
 # Application definition
 
